@@ -15,6 +15,14 @@ configs:
     path: extract/private/holdout.csv
 ---
 
+<!-- dataset-factory:links -->
+**Dataset Factory · v-3b90075188c66baf**
+
+[Dataset website](https://earino.github.io/factory-nyc-tort-claim-settlement/versions/v-3b90075188c66baf/) · [GitHub release](https://github.com/earino/factory-nyc-tort-claim-settlement/releases/tag/v-3b90075188c66baf) · [Hugging Face](https://huggingface.co/datasets/earino/factory-nyc-tort-claim-settlement/tree/v-3b90075188c66baf) · [Catalogue](https://earino.github.io/dataset-factory-site/)
+
+Artifact: dd6ad05c558205d961ee4d9400614a0796bdb4304d22ef3129b29b8012c92191
+<!-- /dataset-factory:links -->
+
 # Will a tort claim filed against New York City result in a monetary settlement? Forward prediction from filing-time claim attributes
 
 Will a tort claim filed against New York City result in a paid settlement within three years of filing?
