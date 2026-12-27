@@ -1,0 +1,111 @@
+{
+  "construction": {
+    "access_recipe": "Download https://data.cityofnewyork.us/api/v3/views/ex6k-ym48/export.csv?accessType=DOWNLOAD with a normal User-Agent and load with pandas. Use claim_action == 'FILED' rows to define the cohort; use claim_action == 'SETTLED' rows only to derive the label. Normalize claim numbers, convert filed_date, occurrence_date, and disposition_date to dates, and collapse to one row per claim (keep the first FILED row; aggregate agency/borough if they differ). Derive days_to_file = filed_date - occurrence_date, occurrence_month, and filed_month. Assign y=1 if any SETTLED row for the claim has disposition_amount > 0 and disposition_date <= filed_date + 3 years. Apply the fixed split boundaries. Do not use disposition_date, disposition_amount, claim_action, or claim number as model inputs.",
+    "expected_size": "256,923 rows and 10 columns (metadata); estimated 20-40 MB CSV",
+    "format": "CSV (Socrata v3 export; one row per claim-action record; 10 columns; 256,923 rows observed)",
+    "source_examples": "Observed metadata values: claim_action FILED=193,005 and SETTLED=63,918; fiscal_year_fy_ 2016-2023; claim examples 2016PI001510 and 2018PI030649; borough values include BRONX, BROOKLYN (KINGS), MANHATTAN (NEW YORK), QUEENS, and STATEN ISLAND (RICHMOND); claim_type is PI/PD; disposition_amount is numeric."
+  },
+  "dataset_id": "nyc-tort-claim-settlement",
+  "evidence": [
+    {
+      "claim": "The dataset combines individual claims filed against New York City with individual claims settled, allowing a forward settlement label.",
+      "quote": "Data set listing the individual claims filed against the City of New York and the individual claims settled by the City of New York during the prior fiscal year.",
+      "url": "https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data"
+    },
+    {
+      "claim": "claim_action distinguishes filed claims from settled claims.",
+      "quote": "Indicates whether a claim was filed or settled.",
+      "url": "https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data"
+    },
+    {
+      "claim": "The data.gov catalog record identifies the Socrata v3 CSV export as the dataset's CSV distribution.",
+      "quote": "https://data.cityofnewyork.us/api/v3/views/ex6k-ym48/export.csv?accessType=DOWNLOAD",
+      "url": "https://catalog.data.gov/dataset/claims-report-underlying-settlements-and-claims-filed-data"
+    },
+    {
+      "claim": "Local Law 11, \u00a7 23-502(d), requires NYC data sets to be available without registration, license, or usage restrictions.",
+      "quote": "data sets must be available without registration requirement, license requirement, or usage restrictions",
+      "url": "https://cityofnewyork.github.io/opendatatsm/publicpolicies.html"
+    },
+    {
+      "claim": "The NYC Open Data Team states that users do not need a license to copy, reuse, or share NYC Open Data.",
+      "quote": "users do not need a license in order to copy, reuse, or share the data on NYC Open Data",
+      "url": "https://data.cityofnewyork.us/resource/r67x-e97r.json?$where=inquiry_id=%2713156%27"
+    }
+  ],
+  "limitations": [
+    "Current-vintage retrospective labels: the three-year outcomes are observed because the snapshot extends through FY2023, but training labels mature after later cohorts' filing dates; this does not establish historical operational availability.",
+    "The dataset is a claim-action ledger, not a clean one-row-per-claim table: a claim can appear in FILED and multiple SETTLED rows, so construction must deduplicate by claim number and aggregate agency or borough when they differ.",
+    "Features are coarse: there is no injury severity, medical cost, demand amount, claimant demographics, or litigation history; the agency field is the alleged agency, not an adjudicated liability finding.",
+    "The cohort is limited to FY2017-FY2020 so every claim has a full three-year follow-up; later claims are censored.",
+    "The dataset is refreshed annually and the 2025-01-13 snapshot may not include later corrections; the Socrata portal may rate-limit or block non-browser clients, so use a normal User-Agent and cache the downloaded file.",
+    "Disposition amounts are gross settlement amounts, not inflation-adjusted or net of liens and costs; the binary target ignores amount magnitude.",
+    "Upstream records remain subject to NYC Open Data Law; any CC0 dedication applies only to our derived construction code and labels, not to the upstream dataset."
+  ],
+  "reason": "The NYC Comptroller Claims Report is a direct-download, 10-column public dataset with 256,923 claim-action rows; its FILED and SETTLED records support a fixed three-year paid-settlement label. NYC Local Law 11 of 2012, \u00a7 23-502(d), and the NYC Open Data Technical Standards Manual establish publication without registration, license, or usage restrictions, and the catalog record supplies the Socrata CSV endpoint. The task uses only filing-time claim attributes and excludes disposition fields.",
+  "source": {
+    "attribution": "Publisher designation: Office of the Comptroller, City of New York; no attribution required under Local Law 11, citation of NYC Open Data encouraged",
+    "citation": "Office of the Comptroller, City of New York. Claims Report - Underlying Settlements and Claims Filed Data. NYC Open Data.",
+    "documentation_url": "https://data.cityofnewyork.us/api/views/ex6k-ym48/files/ef776d58-459a-4648-a37f-3f3ac86a42b5?download=true&filename=NYC_Comptroller_Underlying_Settlements_and_Claims_Filed_Data_Data_Dictionary.xlsx",
+    "license": "NYC Open Data Law, Local Law 11 of 2012, \u00a7 23-502(d) \u2014 no license required; no registration or usage restrictions",
+    "publisher": "Office of the Comptroller, City of New York (NYC Open Data)",
+    "redistribution": true,
+    "terms_excerpt": "users do not need a license in order to copy, reuse, or share the data on NYC Open Data",
+    "terms_url": "https://data.cityofnewyork.us/resource/r67x-e97r.json?$where=inquiry_id=%2713156%27",
+    "urls": [
+      "https://data.cityofnewyork.us/api/v3/views/ex6k-ym48/export.csv?accessType=DOWNLOAD",
+      "https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data"
+    ]
+  },
+  "task": {
+    "decision_user": "New York City Comptroller claims adjusters and risk managers triaging newly filed notices of claim and setting reserves",
+    "features": [
+      {
+        "availability": "CLAIM TYPE on the FILED record; the column is present in the current export. Its values are a subject-matter taxonomy: a parenthesized (PI) suffix marks personal-injury claims and unsuffixed values are treated as property-damage claims. That suffix interpretation and historical filing-time availability are assumed, not proven by a data dictionary read here.",
+        "evidence_url": "https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "meaning": "Claim type code from the notice of claim. The raw publisher value is shipped; it is not a literal PI or PD flag. A parenthesized (PI) suffix denotes personal injury and unsuffixed values are treated as property damage.",
+        "name": "claim_type"
+      },
+      {
+        "availability": "BOROUGH on the FILED record and required for cohort inclusion. Presence in the current export is verified; historical availability at filing is assumed.",
+        "evidence_url": "https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "meaning": "Borough where the claim arose, as recorded on the FILED record.",
+        "name": "borough"
+      },
+      {
+        "availability": "AGENCY on the FILED record and required for cohort inclusion; it is alleged responsibility, not an adjudicated finding. Presence in the current export is verified; historical availability at filing is assumed.",
+        "evidence_url": "https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "meaning": "City agency alleged responsible for the occurrence; not an adjudicated liability finding.",
+        "name": "agency"
+      },
+      {
+        "availability": "Derived from OCCURRENCE DATE on the FILED record; missing occurrence dates are excluded. The derived availability at filing is assumed from the notice of claim.",
+        "evidence_url": "https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "meaning": "Calendar month YYYY-MM of OCCURRENCE DATE.",
+        "name": "occurrence_month"
+      },
+      {
+        "availability": "Derived from FILED DATE and OCCURRENCE DATE; missing dates are excluded. The derived availability at filing is assumed from the notice of claim.",
+        "evidence_url": "https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "meaning": "Calendar days from OCCURRENCE DATE to FILED DATE; negative values are retained if the source chronology reports them.",
+        "name": "days_to_file"
+      },
+      {
+        "availability": "Derived from FILED DATE at the decision instant. The derived availability at filing is assumed from the notice of claim.",
+        "evidence_url": "https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "meaning": "Calendar month YYYY-MM of FILED DATE.",
+        "name": "filed_month"
+      }
+    ],
+    "outcome_horizon": "Three years from the claim's FILED DATE; the FY2017-FY2020 cohorts are fully observed by the FY2023 settlement cutoff (2023-06-30)",
+    "population": "Claims with a FILED record in the NYC Comptroller Claims Report, filed from 2016-07-01 through 2020-06-30 (FY2017 through FY2020), with non-missing filed date, occurrence date, borough, agency and claim type and a valid claim number; one row per claim after deterministic deduplication. The publisher CLAIM TYPE field is a subject-matter taxonomy rather than literal PI or PD codes: values with a parenthesized (PI) suffix are treated as personal-injury claims and unsuffixed values as property-damage claims, so under that convention every filed tort claim belongs to the frozen PI-or-PD population. Claims that appear only as SETTLED records are outside the cohort. A claim with no qualifying positive settlement but with ambiguous settlement evidence is excluded as unknown rather than labeled negative.",
+    "prediction_time": "The claim FILED DATE, the date the notice of claim is filed with the Comptroller; filed_date is both the time column and the decision instant, before any SETTLED record exists.",
+    "question": "Will a tort claim filed against New York City result in a paid settlement within three years of filing?",
+    "simple_references": "Majority-class rate; overall paid-settlement rate in the training cohort; raw claim-type, agency, borough, filed-month and occurrence-month base rates. Any label-derived rate is training-only and uses labels whose three-year windows closed before the scored row; no eval or holdout labels are used.",
+    "split_policy": "Fixed chronological boundaries by FILED DATE: train 2016-07-01 to 2018-06-30 (FY2017-FY2018); eval 2018-07-01 to 2019-06-30 (FY2019); holdout 2019-07-01 to 2020-06-30 (FY2020). No claim is shared across splits. The fixed three-year outcome window is the only embargo; all cohort labels are observed by 2023-06-30. This is a current-vintage retrospective benchmark: training labels mature after later cohorts are filed, so it does not establish historical operational availability.",
+    "target": "Binary y=1 if the claim has at least one SETTLED row with the same claim number, DISPOSITION AMOUNT > 0, and DISPOSITION DATE on or before FILED DATE + 3 years; otherwise y=0",
+    "usefulness": "Supports reserve setting and early triage for municipal tort claims at filing. The label is constructed by linking each filed notice to later settlement records under a fixed three-year window; all shipped model inputs are filing-time attributes."
+  },
+  "title": "Will a tort claim filed against New York City result in a monetary settlement? Forward prediction from filing-time claim attributes",
+  "verdict": "ready"
+}

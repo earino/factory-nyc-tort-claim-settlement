@@ -1,0 +1,337 @@
+{
+  "schema": "factory-1",
+  "dataset": "nyc-tort-claim-settlement",
+  "version": "v-3b90075188c66baf",
+  "artifact_version": "dd6ad05c558205d961ee4d9400614a0796bdb4304d22ef3129b29b8012c92191",
+  "assets": {
+    "LICENSE-EVIDENCE.json": {
+      "sha256": "a3bca3382ad64aaa8973ca22c18b51a520327cf3c97687a9773b4ff4a2488603",
+      "bytes": 860,
+      "asset_name": "LICENSE-EVIDENCE.json"
+    },
+    "LICENSE.md": {
+      "sha256": "c8a1388f0f8718b003f7497b6cbb7fc61b4b7a189a2689301918bc354bb5ba43",
+      "bytes": 1152,
+      "asset_name": "LICENSE.md"
+    },
+    "README.md": {
+      "sha256": "3072d61e258428158b01c749ceeec84c6448b5ac95b4c34add1c8fd63ab53a4a",
+      "bytes": 5306,
+      "asset_name": "README.md"
+    },
+    "SOURCES.json": {
+      "sha256": "457c9d3f3f35eba458255a645a7fa0bddcedd21b14ec763064072fc12f6ec3a4",
+      "bytes": 1063,
+      "asset_name": "SOURCES.json"
+    },
+    "evaluation.json": {
+      "sha256": "a52f6de8b24b1750745a7df83a9bdab8ba809c13309c4551e8bd2b4802426712",
+      "bytes": 1850,
+      "asset_name": "evaluation.json"
+    },
+    "extract/meta.json": {
+      "sha256": "79f4b620d60b3ceeac75b2b7a131632448b4d3e951aa0f0b60020645cea1a0f8",
+      "bytes": 1447,
+      "asset_name": "extract__meta.json"
+    },
+    "extract/private/holdout.csv": {
+      "sha256": "69283f84cdf3ca94845cc82d265c785f8351096910b80c7795cd9c9582ad9af0",
+      "bytes": 1824550,
+      "asset_name": "extract__private__holdout.csv"
+    },
+    "extract/public/eval.csv": {
+      "sha256": "71bdd75342645d6b4aa0710b3517ac949a2c4c4c0313a87db4cc28d28875c7fd",
+      "bytes": 2245386,
+      "asset_name": "extract__public__eval.csv"
+    },
+    "extract/public/train.csv": {
+      "sha256": "3714a98a058ee3b0ee0924c4342dbfed4965f3c3cfbc32a11f852de011f55e3b",
+      "bytes": 4466209,
+      "asset_name": "extract__public__train.csv"
+    },
+    "extract/quality.json": {
+      "sha256": "9e75ee3df18656138d7daf134035a6a74ed0223526c779565644970dbd5d50ec",
+      "bytes": 21204,
+      "asset_name": "extract__quality.json"
+    },
+    "get_dataset.py": {
+      "sha256": "fad89222d50f9d9709225c34909be74c591df409c08b8b5951eba9d3cadfdd48",
+      "bytes": 3680,
+      "asset_name": "get_dataset.py"
+    },
+    "qualification.json": {
+      "sha256": "45a95a1bdb600d68fe1cb51b6faa368a63f666f87f604d63fca06ebdd18c0e6b",
+      "bytes": 17027,
+      "asset_name": "qualification.json"
+    },
+    "reproduction/LICENSE-CC0-1.0.txt": {
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048,
+      "asset_name": "reproduction__LICENSE-CC0-1.0.txt"
+    },
+    "reproduction/LICENSE-MIT.txt": {
+      "sha256": "56b932ff064e5da113ae10175c8546325f64f26e1ece71683ffcbf8b2304fe1c",
+      "bytes": 1124,
+      "asset_name": "reproduction__LICENSE-MIT.txt"
+    },
+    "reproduction/artifact_scrub.py": {
+      "sha256": "8c663253e691a7b8751f9c853b40a3752a833360caafb1ea8e8f534e64af4b68",
+      "bytes": 11369,
+      "asset_name": "reproduction__artifact_scrub.py"
+    },
+    "reproduction/build.py": {
+      "sha256": "0fc69c29d5af7c8382abe0d643b55f53435d0b2c76d3e8472c48df9f3d4f90d9",
+      "bytes": 24902,
+      "asset_name": "reproduction__build.py"
+    },
+    "reproduction/construction.json": {
+      "sha256": "2f972fabd46e43c6fef15357266dcfa13e3156a866275b8202ecbb02c0cf0636",
+      "bytes": 21725,
+      "asset_name": "reproduction__construction.json"
+    },
+    "reproduction/dataset_package.py": {
+      "sha256": "c2364defe58dcc99322be59a1bb04894ce00e823ce37afeb37bc31012f744327",
+      "bytes": 7927,
+      "asset_name": "reproduction__dataset_package.py"
+    },
+    "reproduction/dataset_run.py": {
+      "sha256": "8085fae14d6e93b852e692e18c1ef72113a3601f48f78901b6d1ae6db278de57",
+      "bytes": 12381,
+      "asset_name": "reproduction__dataset_run.py"
+    },
+    "reproduction/get_dataset.py": {
+      "sha256": "fad89222d50f9d9709225c34909be74c591df409c08b8b5951eba9d3cadfdd48",
+      "bytes": 3680,
+      "asset_name": "reproduction__get_dataset.py"
+    },
+    "reproduction/leakage_battery.py": {
+      "sha256": "adbf7ee0aca0012b78cc1f1e4aeb968a23717cae30f66a02e080215e75f830e3",
+      "bytes": 17379,
+      "asset_name": "reproduction__leakage_battery.py"
+    },
+    "reproduction/provenance.json": {
+      "sha256": "6e6779c868188c58568daf11830976bd3a4d32dc8edffaf47d118ffe1689245c",
+      "bytes": 573,
+      "asset_name": "reproduction__provenance.json"
+    },
+    "reproduction/qualify_dataset.py": {
+      "sha256": "bff6d43d0904182e2612c32bab702e41addbf389904a236c209e78be39e37a6b",
+      "bytes": 66067,
+      "asset_name": "reproduction__qualify_dataset.py"
+    },
+    "reproduction/recovery_recipes.py": {
+      "sha256": "f64c542fcda232169c95ace17421b45275194b934938c0ea4c9b68e6f844ad0e",
+      "bytes": 17609,
+      "asset_name": "reproduction__recovery_recipes.py"
+    },
+    "reproduction/requirements.txt": {
+      "sha256": "5c72f3268174d20364624f76680e189c408a05dba2e7b8cfe12d077b3865e7f0",
+      "bytes": 160,
+      "asset_name": "reproduction__requirements.txt"
+    },
+    "reproduction/source.json": {
+      "sha256": "5eaac139acbe03577e68608d8dbfce16e8c7321175a537b2a1da3a8c1651e785",
+      "bytes": 12518,
+      "asset_name": "reproduction__source.json"
+    },
+    "reproduction/source_io.py": {
+      "sha256": "4523814fd66138392398b04bf4b9e880a188c5146b035717d61fb4f2e35a7265",
+      "bytes": 6405,
+      "asset_name": "reproduction__source_io.py"
+    },
+    "reproduction/train.py": {
+      "sha256": "a3c6bcf13735bc85c52129ded68f839090dffdc266ebc3810dc61b2e6ea5e7e8",
+      "bytes": 2500,
+      "asset_name": "reproduction__train.py"
+    },
+    "reproduction/validate.py": {
+      "sha256": "b597e7f84fed614e64b4a86fbecbd6ec0145916a24d0d221a796586976418e7b",
+      "bytes": 1277,
+      "asset_name": "reproduction__validate.py"
+    },
+    "reproduction/validate.sh": {
+      "sha256": "3f06ca48f11c2e05d331b4d8394284925de660c1d4b086d2f8243959e83b7e6d",
+      "bytes": 482,
+      "asset_name": "reproduction__validate.sh"
+    },
+    "source-checks.json": {
+      "sha256": "e354fdbd77e839a15726eeadb495ad9794e3f6a1ad89ccc13ba51d193a90e829",
+      "bytes": 8230,
+      "asset_name": "source-checks.json"
+    },
+    "source-snapshot.tar.gz": {
+      "sha256": "57a2f5e3507bc859e66b155cef740ccdefc34b2eda62dd826385e5d565469f68",
+      "bytes": 3217702,
+      "asset_name": "source-snapshot.tar.gz"
+    },
+    "verify_dataset.py": {
+      "sha256": "f4a4bb7f565cdbd075c520621f881876b491eaed91a5e6e70afb31e4753f9834",
+      "bytes": 1276,
+      "asset_name": "verify_dataset.py"
+    }
+  },
+  "source": {
+    "attribution": "Publisher designation: Office of the Comptroller, City of New York; no attribution required under Local Law 11, citation of NYC Open Data encouraged",
+    "citation": "Office of the Comptroller, City of New York. Claims Report - Underlying Settlements and Claims Filed Data. NYC Open Data.",
+    "documentation_url": "https://data.cityofnewyork.us/api/views/ex6k-ym48/files/ef776d58-459a-4648-a37f-3f3ac86a42b5?download=true&filename=NYC_Comptroller_Underlying_Settlements_and_Claims_Filed_Data_Data_Dictionary.xlsx",
+    "license": "NYC Open Data Law, Local Law 11 of 2012, \u00a7 23-502(d) \u2014 no license required; no registration or usage restrictions",
+    "publisher": "Office of the Comptroller, City of New York (NYC Open Data)",
+    "redistribution": true,
+    "terms_excerpt": "users do not need a license in order to copy, reuse, or share the data on NYC Open Data",
+    "terms_url": "https://data.cityofnewyork.us/resource/r67x-e97r.json?$where=inquiry_id=%2713156%27",
+    "urls": [
+      "https://data.cityofnewyork.us/api/v3/views/ex6k-ym48/export.csv?accessType=DOWNLOAD",
+      "https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data"
+    ]
+  },
+  "task": {
+    "decision_user": "New York City Comptroller claims adjusters and risk managers triaging newly filed notices of claim and setting reserves",
+    "features": [
+      {
+        "availability": "CLAIM TYPE on the FILED record; the column is present in the current export. Its values are a subject-matter taxonomy: a parenthesized (PI) suffix marks personal-injury claims and unsuffixed values are treated as property-damage claims. That suffix interpretation and historical filing-time availability are assumed, not proven by a data dictionary read here.",
+        "evidence_url": "https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "meaning": "Claim type code from the notice of claim. The raw publisher value is shipped; it is not a literal PI or PD flag. A parenthesized (PI) suffix denotes personal injury and unsuffixed values are treated as property damage.",
+        "name": "claim_type"
+      },
+      {
+        "availability": "BOROUGH on the FILED record and required for cohort inclusion. Presence in the current export is verified; historical availability at filing is assumed.",
+        "evidence_url": "https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "meaning": "Borough where the claim arose, as recorded on the FILED record.",
+        "name": "borough"
+      },
+      {
+        "availability": "AGENCY on the FILED record and required for cohort inclusion; it is alleged responsibility, not an adjudicated finding. Presence in the current export is verified; historical availability at filing is assumed.",
+        "evidence_url": "https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "meaning": "City agency alleged responsible for the occurrence; not an adjudicated liability finding.",
+        "name": "agency"
+      },
+      {
+        "availability": "Derived from OCCURRENCE DATE on the FILED record; missing occurrence dates are excluded. The derived availability at filing is assumed from the notice of claim.",
+        "evidence_url": "https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "meaning": "Calendar month YYYY-MM of OCCURRENCE DATE.",
+        "name": "occurrence_month"
+      },
+      {
+        "availability": "Derived from FILED DATE and OCCURRENCE DATE; missing dates are excluded. The derived availability at filing is assumed from the notice of claim.",
+        "evidence_url": "https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "meaning": "Calendar days from OCCURRENCE DATE to FILED DATE; negative values are retained if the source chronology reports them.",
+        "name": "days_to_file"
+      },
+      {
+        "availability": "Derived from FILED DATE at the decision instant. The derived availability at filing is assumed from the notice of claim.",
+        "evidence_url": "https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "meaning": "Calendar month YYYY-MM of FILED DATE.",
+        "name": "filed_month"
+      }
+    ],
+    "outcome_horizon": "Three years from the claim's FILED DATE; the FY2017-FY2020 cohorts are fully observed by the FY2023 settlement cutoff (2023-06-30)",
+    "population": "Claims with a FILED record in the NYC Comptroller Claims Report, filed from 2016-07-01 through 2020-06-30 (FY2017 through FY2020), with non-missing filed date, occurrence date, borough, agency and claim type and a valid claim number; one row per claim after deterministic deduplication. The publisher CLAIM TYPE field is a subject-matter taxonomy rather than literal PI or PD codes: values with a parenthesized (PI) suffix are treated as personal-injury claims and unsuffixed values as property-damage claims, so under that convention every filed tort claim belongs to the frozen PI-or-PD population. Claims that appear only as SETTLED records are outside the cohort. A claim with no qualifying positive settlement but with ambiguous settlement evidence is excluded as unknown rather than labeled negative.",
+    "prediction_time": "The claim FILED DATE, the date the notice of claim is filed with the Comptroller; filed_date is both the time column and the decision instant, before any SETTLED record exists.",
+    "question": "Will a tort claim filed against New York City result in a paid settlement within three years of filing?",
+    "simple_references": "Majority-class rate; overall paid-settlement rate in the training cohort; raw claim-type, agency, borough, filed-month and occurrence-month base rates. Any label-derived rate is training-only and uses labels whose three-year windows closed before the scored row; no eval or holdout labels are used.",
+    "split_policy": "Fixed chronological boundaries by FILED DATE: train 2016-07-01 to 2018-06-30 (FY2017-FY2018); eval 2018-07-01 to 2019-06-30 (FY2019); holdout 2019-07-01 to 2020-06-30 (FY2020). No claim is shared across splits. The fixed three-year outcome window is the only embargo; all cohort labels are observed by 2023-06-30. This is a current-vintage retrospective benchmark: training labels mature after later cohorts are filed, so it does not establish historical operational availability.",
+    "target": "Binary y=1 if the claim has at least one SETTLED row with the same claim number, DISPOSITION AMOUNT > 0, and DISPOSITION DATE on or before FILED DATE + 3 years; otherwise y=0",
+    "usefulness": "Supports reserve setting and early triage for municipal tort claims at filing. The label is constructed by linking each filed notice to later settlement records under a fixed three-year window; all shipped model inputs are filing-time attributes."
+  },
+  "rows": {
+    "train": 44944,
+    "eval": 21547,
+    "holdout": 19461
+  },
+  "evaluation_contract": {
+    "access": "isolated_rows",
+    "cross_row_audit": {
+      "auxiliary_files_review": "Only the declared public/train.csv, public/eval.csv and private/holdout.csv are shipped; no auxiliary evaluation files, fixture labels or answer scaffolds are produced.",
+      "probes": [],
+      "rationale": "Claim-level rows with one row per claim and no claim ID shared across fixed splits; settlement rows are longitudinal label evidence and are not shipped."
+    },
+    "feature_evidence": {
+      "agency": {
+        "availability": "AGENCY on the FILED record and required for cohort inclusion; it is alleged responsibility, not an adjudicated finding. Presence in the current export is verified; historical availability at filing is assumed.",
+        "source": "NYC Open Data Claims Report CSV header AGENCY and about page https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "status": "verified"
+      },
+      "borough": {
+        "availability": "BOROUGH on the FILED record and required for cohort inclusion. Presence in the current export is verified; historical availability at filing is assumed.",
+        "source": "NYC Open Data Claims Report CSV header BOROUGH and about page https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "status": "verified"
+      },
+      "claim_id": {
+        "availability": "Constructed from CLAIM # on each FILED record by trimming, upper-casing and removing spaces; stable row ID, not a model feature. Presence in the current export is verified; historical availability at filing is assumed.",
+        "source": "NYC Open Data Claims Report CSV header CLAIM # and about page https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "status": "verified"
+      },
+      "claim_type": {
+        "availability": "CLAIM TYPE on the FILED record; the column is present in the current export. Its values are a subject-matter taxonomy: a parenthesized (PI) suffix marks personal-injury claims and unsuffixed values are treated as property-damage claims. That suffix interpretation and historical filing-time availability are assumed, not proven by a data dictionary read here.",
+        "source": "NYC Open Data Claims Report CSV header CLAIM TYPE and about page https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "status": "assumed"
+      },
+      "days_to_file": {
+        "availability": "Derived from FILED DATE and OCCURRENCE DATE; missing dates are excluded. The derived availability at filing is assumed from the notice of claim.",
+        "source": "Derived from the NYC Open Data Claims Report FILED DATE and OCCURRENCE DATE fields; https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "status": "assumed"
+      },
+      "filed_date": {
+        "availability": "FILED DATE on the FILED record; decision instant and time column. Presence in the current export is verified; historical availability at filing is assumed.",
+        "source": "NYC Open Data Claims Report CSV header FILED DATE and about page https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "status": "verified"
+      },
+      "filed_month": {
+        "availability": "Derived from FILED DATE at the decision instant. The derived availability at filing is assumed from the notice of claim.",
+        "source": "Derived from the NYC Open Data Claims Report FILED DATE field; https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "status": "assumed"
+      },
+      "occurrence_month": {
+        "availability": "Derived from OCCURRENCE DATE on the FILED record; missing occurrence dates are excluded. The derived availability at filing is assumed from the notice of claim.",
+        "source": "Derived from the NYC Open Data Claims Report OCCURRENCE DATE field; https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "status": "assumed"
+      }
+    },
+    "limitations": [
+      "Current-vintage retrospective ledger: no historical as-of snapshots or full-row availability ledger were supplied. Historical feature availability at each filing date is assumed from the current export, not proven.",
+      "Training labels mature after later cohorts are filed. training_label_timing is unverified, so this is not a historical forecasting claim.",
+      "Publisher CLAIM TYPE is a subject-matter taxonomy, not literal PI or PD codes. The repair treats a parenthesized (PI) suffix as personal injury and unsuffixed values as property damage; that mapping is an assumption from observed value naming, not a publisher data dictionary read in this phase. The frozen PI-or-PD population is implemented by retaining all filed tort claims with complete filing-time fields.",
+      "Claims with no qualifying positive settlement but with ambiguous settlement evidence are excluded as unknown rather than labeled negative.",
+      "Multiple FILED rows for a claim are collapsed by first source-order FILED record; conflicting agency, borough or claim-type values in duplicate FILED records are counted but not reconciled.",
+      "The source ledger can contain claims only as SETTLED; those are outside the FILED cohort.",
+      "Features are coarse and omit injury severity, demand, medical cost and litigation history; AGENCY is alleged responsibility, not adjudicated liability.",
+      "DISPOSITION AMOUNT is gross and not inflation-adjusted; the binary target ignores amount magnitude.",
+      "No persistence score column is available; persistence reference is null.",
+      "The annual current snapshot may omit later corrections, and Socrata access can rate-limit."
+    ],
+    "selection": {
+      "evidence": "Rows are selected by FILED DATE and filing-time fields only; all filed tort claim types are retained and classified by the publisher parenthesized PI suffix convention. SETTLED rows are used only after selection to construct labels. Eval and holdout labels are never used for rows, features, thresholds or splits.",
+      "kind": "prediction_time"
+    },
+    "training_label_timing": "unverified",
+    "use": "retrospective_research",
+    "vintage": {
+      "evidence": "One current Socrata CSV export; the supplied source limitation identifies a 2025-01-13 snapshot and FY2016 through FY2023 coverage. No historical as-of vintages or full-row availability ledger were supplied, so historical availability is not proven.",
+      "kind": "current_snapshot"
+    }
+  },
+  "limitations": [
+    "Current-vintage retrospective labels: the three-year outcomes are observed because the snapshot extends through FY2023, but training labels mature after later cohorts' filing dates; this does not establish historical operational availability.",
+    "The dataset is a claim-action ledger, not a clean one-row-per-claim table: a claim can appear in FILED and multiple SETTLED rows, so construction must deduplicate by claim number and aggregate agency or borough when they differ.",
+    "Features are coarse: there is no injury severity, medical cost, demand amount, claimant demographics, or litigation history; the agency field is the alleged agency, not an adjudicated liability finding.",
+    "The cohort is limited to FY2017-FY2020 so every claim has a full three-year follow-up; later claims are censored.",
+    "The dataset is refreshed annually and the 2025-01-13 snapshot may not include later corrections; the Socrata portal may rate-limit or block non-browser clients, so use a normal User-Agent and cache the downloaded file.",
+    "Disposition amounts are gross settlement amounts, not inflation-adjusted or net of liens and costs; the binary target ignores amount magnitude.",
+    "Upstream records remain subject to NYC Open Data Law; any CC0 dedication applies only to our derived construction code and labels, not to the upstream dataset.",
+    "Current-vintage retrospective ledger: no historical as-of snapshots or full-row availability ledger were supplied. Historical feature availability at each filing date is assumed from the current export, not proven.",
+    "Training labels mature after later cohorts are filed. training_label_timing is unverified, so this is not a historical forecasting claim.",
+    "Publisher CLAIM TYPE is a subject-matter taxonomy, not literal PI or PD codes. The repair treats a parenthesized (PI) suffix as personal injury and unsuffixed values as property damage; that mapping is an assumption from observed value naming, not a publisher data dictionary read in this phase. The frozen PI-or-PD population is implemented by retaining all filed tort claims with complete filing-time fields.",
+    "Claims with no qualifying positive settlement but with ambiguous settlement evidence are excluded as unknown rather than labeled negative.",
+    "Multiple FILED rows for a claim are collapsed by first source-order FILED record; conflicting agency, borough or claim-type values in duplicate FILED records are counted but not reconciled.",
+    "The source ledger can contain claims only as SETTLED; those are outside the FILED cohort.",
+    "Features are coarse and omit injury severity, demand, medical cost and litigation history; AGENCY is alleged responsibility, not adjudicated liability.",
+    "DISPOSITION AMOUNT is gross and not inflation-adjusted; the binary target ignores amount magnitude.",
+    "No persistence score column is available; persistence reference is null.",
+    "The annual current snapshot may omit later corrections, and Socrata access can rate-limit.",
+    "No uncertainty interval; observed differences do not establish universal headroom"
+  ],
+  "qualification": {
+    "gate_version": "1.6.1",
+    "ok": true
+  }
+}

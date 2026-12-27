@@ -1,0 +1,113 @@
+{
+  "checks": [
+    {
+      "check": "Source download resolves to a nonempty local CSV",
+      "observed": "size bytes 31253875 and sha256 35d187a712e44e4a3ac7d61406dbfcf42317d8da277f0b0eeedc048a1beffe4d",
+      "expected": "source_io.fetch returns the cached publisher CSV",
+      "passed": true
+    },
+    {
+      "check": "Required publisher field names are present in the source header",
+      "observed": "observed headers ['FISCAL YEAR (FY)', 'CLAIM #', 'BOROUGH', 'OCCURRENCE DATE', 'FILED DATE', 'CLAIM TYPE', 'DISPOSITION DATE', 'DISPOSITION AMOUNT', 'AGENCY', 'CLAIM ACTION']",
+      "expected": "required names ['FISCAL YEAR (FY)', 'CLAIM #', 'BOROUGH', 'OCCURRENCE DATE', 'FILED DATE', 'CLAIM TYPE', 'DISPOSITION DATE', 'DISPOSITION AMOUNT', 'AGENCY', 'CLAIM ACTION']",
+      "passed": true
+    },
+    {
+      "check": "Claim action values provide filed records and later settlement records",
+      "observed": "counts {'FILED': 193005, 'SETTLED': 63918} and other counts {}",
+      "expected": "FILED records define the cohort and SETTLED records supply labels; other action values are counted and not used",
+      "passed": true
+    },
+    {
+      "check": "Claim type values are classified by the publisher PI suffix without requiring literal PI or PD codes",
+      "observed": "filed claim type counts {'MOTOR VEHICLE': 21550, 'POLICE ACTION': 20228, 'CORRECTION FACILITY': 18522, 'PEACE OFFICER/POLICE ACTION (PI)': 12262, 'CORRECTION FACILITY(PI)': 11332, 'AUTOMOBILE ACCIDENT': 10998, 'SIDEWALK': 10929, 'ROADWAY': 9628, 'DEFECTIVE SIDEWALK (PI)': 7044, 'CIVIL RIGHTS': 6764, 'SEWER OVERFLOW': 6214, 'OTHER': 6135, 'CIVIL RIGHTS CLAIMS': 5430, 'CITY PERSONNEL': 5126, 'DEFECTIVE ROADWAY': 4144, 'AUTOMOBILE ACCIDENT (PI)': 3888, 'CITY PROPERTY': 3835, 'SCHOOL': 3562, 'DAMAGE BY CITY PERSONNEL': 3448, 'DEFECTIVE ROADWAY (PI)': 3053, 'SCHOOL (PI)': 2572, 'MEDICAL MALPRACTICE': 2044, 'BUILDING AND PROPERTY (PI)': 1914, 'MEDICAL MALPRACTICE (PI)': 1637, 'NON COVERED AGENCY(PI)': 1229, 'PARKS & RECREATION': 1139, 'NON COVERED AGENCY/CITY(PI)': 918, 'UNIFORMED SERVICES EMPLOYEE': 869, 'WATER MAIN': 830, 'RECREATION (PI)': 784, 'HEALTH FACILITY': 743, 'PEACE OFFICER (POLICE ACT)': 650, 'NON COVERED AGENCY': 577, 'EMPLOYEE UNIFORMED SERVICE (PI)': 506, 'BUILDINGS AND PROPERTY': 474, 'WATERMAIN BREAK': 444, 'HEALTH FACILITY (PI)': 349, 'TRAFFIC CONTROL DEVICE': 252, 'PERSONAL INJURY': 224, 'DEFECTIVE TRAFF/LIGHT/SIGN (PI)': 180, 'NON COVERED AGENCY AND CITY': 161, 'HYBRID': 127, 'DEFECTIVE SIDEWALK': 111, 'DEFECT TRAF/LIGHT/STOP SIGN': 58, 'RECREATION': 50, 'ADMIRALTY (PI)': 46, 'CATASTROPHE': 7, 'EMPLOYEE UNIFORMED SERVICE': 7, 'ADMIRALTY': 6, 'CITY ONLY(NON COV AGY/BODY)(PI)': 3, 'CITY ONLY(NON COV AGY/BODY)': 2}; personal-injury-marked rows 47941; unsuffixed property-damage rows 145064; blank claim types 0",
+      "expected": "CLAIM TYPE is a subject-matter taxonomy; a (PI) suffix marks personal injury and unsuffixed values are treated as property damage; both classes are present; blanks are excluded from the cohort",
+      "passed": true
+    },
+    {
+      "check": "Cohort claim type values remain classified after filing-time filters",
+      "observed": "cohort personal-injury-marked rows 29042; unsuffixed property-damage rows 56910; blank claim types 0",
+      "expected": "both PI and PD classes present in the fixed cohort; no blank claim type on included rows",
+      "passed": true
+    },
+    {
+      "check": "Required filing-time fields are populated on cohort rows",
+      "observed": "source exclusions {'claim_id': 0, 'filed_date': 0, 'occurrence_date': 7065, 'borough': 15217, 'agency': 1697, 'claim_type': 0} and included missing {'claim_id': 0, 'filed_date': 0, 'occurrence_date': 0, 'borough': 0, 'agency': 0, 'claim_type': 0}",
+      "expected": "missing source values exclude a row from the cohort; no missing value is filled with zero",
+      "passed": true
+    },
+    {
+      "check": "Cohort has one FILED row per normalized claim number",
+      "observed": "filed cohort records 85955, unique claims 85952, duplicate FILED rows collapsed 3, agency conflicts 2, borough conflicts 0, claim-type conflicts 2",
+      "expected": "one row per claim; first FILED record in source order is retained",
+      "passed": true
+    },
+    {
+      "check": "days_to_file uses publisher occurrence and filing dates without sign correction",
+      "observed": "negative day values 0 and minimum 0",
+      "expected": "FILED DATE minus OCCURRENCE DATE in calendar days; negative source chronology is retained and reported",
+      "passed": true
+    },
+    {
+      "check": "Settlement records join to filed claims by normalized claim number",
+      "observed": "settled rows 63918, joined rows 25953, cohort claims with settlement rows 25861, settled-only claims excluded 37684",
+      "expected": "SETTLED rows for cohort claims supply labels; claims appearing only as SETTLED are outside the frozen population",
+      "passed": true
+    },
+    {
+      "check": "Unknown settlement outcomes are excluded instead of labeled negative",
+      "observed": "positive claims 22433, negative claims 63519, unknown claims excluded 0, ambiguous claim IDs 0",
+      "expected": "claims with ambiguous positive or unparseable settlement evidence and no qualifying positive settlement are excluded from shipped rows, never assigned 0",
+      "passed": true
+    },
+    {
+      "check": "Every positive label has settlement evidence inside the fixed horizon",
+      "observed": "positive settlement rows 22507 with dates 2016-08-02 to 2023-06-06",
+      "expected": "at least one positive DISPOSITION AMOUNT with DISPOSITION DATE on or before FILED DATE plus three years",
+      "passed": true
+    },
+    {
+      "check": "Label horizon is three calendar years in day units",
+      "observed": "filed range 2016-07-01 to 2020-06-30; cutoff range 2019-07-01 to 2023-06-30; leap example 2020-02-29 to 2023-02-28",
+      "expected": "FILED DATE plus three calendar years, with cohort windows closing on or before 2023-06-30; a fixed 1095-day count is not used",
+      "passed": true,
+      "kind": "unit"
+    },
+    {
+      "check": "Shipped columns match the declared ID, time, feature and target names",
+      "observed": "columns ['claim_id', 'filed_date', 'claim_type', 'borough', 'agency', 'occurrence_month', 'days_to_file', 'filed_month', 'paid_settlement_3y']",
+      "expected": "exact output names ['claim_id', 'filed_date', 'claim_type', 'borough', 'agency', 'occurrence_month', 'days_to_file', 'filed_month', 'paid_settlement_3y']",
+      "passed": true
+    },
+    {
+      "check": "Declared feature columns are populated on shipped rows",
+      "observed": "missing counts {'claim_type': 0, 'borough': 0, 'agency': 0, 'occurrence_month': 0, 'days_to_file': 0, 'filed_month': 0}",
+      "expected": "no declared feature is shipped empty; missing source values were excluded, never encoded as zero",
+      "passed": true
+    },
+    {
+      "check": "Target column is binary and complete",
+      "observed": "value counts {0: 63519, 1: 22433}",
+      "expected": "exactly 0 and 1 with no missing target rows",
+      "passed": true
+    },
+    {
+      "check": "Every shipped row falls in exactly one fixed half-open split",
+      "observed": "row counts {'train': 44944, 'eval': 21547, 'holdout': 19461} and unassigned 0",
+      "expected": "train from 2016-07-01 to 2018-07-01, eval from 2018-07-01 to 2019-07-01, holdout from 2019-07-01 to 2020-07-01",
+      "passed": true
+    },
+    {
+      "check": "Each fixed split has rows and both target classes",
+      "observed": "class counts {'train': {'rows': 44944, 'positives': 11824, 'negatives': 33120}, 'eval': {'rows': 21547, 'positives': 5447, 'negatives': 16100}, 'holdout': {'rows': 19461, 'positives': 5162, 'negatives': 14299}}",
+      "expected": "nonempty train, eval and holdout with at least one positive and one negative in each",
+      "passed": true
+    },
+    {
+      "check": "Stable claim IDs are unique and nonempty across all splits",
+      "observed": "rows 85952, unique IDs 85952, blank IDs 0",
+      "expected": "one stable claim_id per shipped claim and no overlap across splits",
+      "passed": true
+    }
+  ]
+}

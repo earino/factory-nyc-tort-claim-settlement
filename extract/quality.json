@@ -1,0 +1,325 @@
+{
+  "carry_columns": [],
+  "contract": {
+    "limitations": [
+      "Current-vintage retrospective ledger: no historical as-of snapshots or full-row availability ledger were supplied. Historical feature availability at each filing date is assumed from the current export, not proven.",
+      "Training labels mature after later cohorts are filed. training_label_timing is unverified, so this is not a historical forecasting claim.",
+      "Publisher CLAIM TYPE is a subject-matter taxonomy, not literal PI or PD codes. The repair treats a parenthesized (PI) suffix as personal injury and unsuffixed values as property damage; that mapping is an assumption from observed value naming, not a publisher data dictionary read in this phase. The frozen PI-or-PD population is implemented by retaining all filed tort claims with complete filing-time fields.",
+      "Claims with no qualifying positive settlement but with ambiguous settlement evidence are excluded as unknown rather than labeled negative.",
+      "Multiple FILED rows for a claim are collapsed by first source-order FILED record; conflicting agency, borough or claim-type values in duplicate FILED records are counted but not reconciled.",
+      "The source ledger can contain claims only as SETTLED; those are outside the FILED cohort.",
+      "Features are coarse and omit injury severity, demand, medical cost and litigation history; AGENCY is alleged responsibility, not adjudicated liability.",
+      "DISPOSITION AMOUNT is gross and not inflation-adjusted; the binary target ignores amount magnitude.",
+      "No persistence score column is available; persistence reference is null.",
+      "The annual current snapshot may omit later corrections, and Socrata access can rate-limit."
+    ],
+    "selection": {
+      "evidence": "Rows are selected by FILED DATE and filing-time fields only; all filed tort claim types are retained and classified by the publisher parenthesized PI suffix convention. SETTLED rows are used only after selection to construct labels. Eval and holdout labels are never used for rows, features, thresholds or splits.",
+      "kind": "prediction_time"
+    },
+    "training_label_timing": "unverified",
+    "use": "retrospective_research",
+    "vintage": {
+      "evidence": "One current Socrata CSV export; the supplied source limitation identifies a 2025-01-13 snapshot and FY2016 through FY2023 coverage. No historical as-of vintages or full-row availability ledger were supplied, so historical availability is not proven.",
+      "kind": "current_snapshot"
+    }
+  },
+  "evaluation_contract": {
+    "access": "isolated_rows",
+    "cross_row_audit": {
+      "auxiliary_files_review": "Only the declared public/train.csv, public/eval.csv and private/holdout.csv are shipped; no auxiliary evaluation files, fixture labels or answer scaffolds are produced.",
+      "probes": [],
+      "rationale": "Claim-level rows with one row per claim and no claim ID shared across fixed splits; settlement rows are longitudinal label evidence and are not shipped."
+    },
+    "feature_evidence": {
+      "agency": {
+        "availability": "AGENCY on the FILED record and required for cohort inclusion; it is alleged responsibility, not an adjudicated finding. Presence in the current export is verified; historical availability at filing is assumed.",
+        "source": "NYC Open Data Claims Report CSV header AGENCY and about page https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "status": "verified"
+      },
+      "borough": {
+        "availability": "BOROUGH on the FILED record and required for cohort inclusion. Presence in the current export is verified; historical availability at filing is assumed.",
+        "source": "NYC Open Data Claims Report CSV header BOROUGH and about page https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "status": "verified"
+      },
+      "claim_id": {
+        "availability": "Constructed from CLAIM # on each FILED record by trimming, upper-casing and removing spaces; stable row ID, not a model feature. Presence in the current export is verified; historical availability at filing is assumed.",
+        "source": "NYC Open Data Claims Report CSV header CLAIM # and about page https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "status": "verified"
+      },
+      "claim_type": {
+        "availability": "CLAIM TYPE on the FILED record; the column is present in the current export. Its values are a subject-matter taxonomy: a parenthesized (PI) suffix marks personal-injury claims and unsuffixed values are treated as property-damage claims. That suffix interpretation and historical filing-time availability are assumed, not proven by a data dictionary read here.",
+        "source": "NYC Open Data Claims Report CSV header CLAIM TYPE and about page https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "status": "assumed"
+      },
+      "days_to_file": {
+        "availability": "Derived from FILED DATE and OCCURRENCE DATE; missing dates are excluded. The derived availability at filing is assumed from the notice of claim.",
+        "source": "Derived from the NYC Open Data Claims Report FILED DATE and OCCURRENCE DATE fields; https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "status": "assumed"
+      },
+      "filed_date": {
+        "availability": "FILED DATE on the FILED record; decision instant and time column. Presence in the current export is verified; historical availability at filing is assumed.",
+        "source": "NYC Open Data Claims Report CSV header FILED DATE and about page https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "status": "verified"
+      },
+      "filed_month": {
+        "availability": "Derived from FILED DATE at the decision instant. The derived availability at filing is assumed from the notice of claim.",
+        "source": "Derived from the NYC Open Data Claims Report FILED DATE field; https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "status": "assumed"
+      },
+      "occurrence_month": {
+        "availability": "Derived from OCCURRENCE DATE on the FILED record; missing occurrence dates are excluded. The derived availability at filing is assumed from the notice of claim.",
+        "source": "Derived from the NYC Open Data Claims Report OCCURRENCE DATE field; https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "status": "assumed"
+      }
+    },
+    "limitations": [
+      "Current-vintage retrospective ledger: no historical as-of snapshots or full-row availability ledger were supplied. Historical feature availability at each filing date is assumed from the current export, not proven.",
+      "Training labels mature after later cohorts are filed. training_label_timing is unverified, so this is not a historical forecasting claim.",
+      "Publisher CLAIM TYPE is a subject-matter taxonomy, not literal PI or PD codes. The repair treats a parenthesized (PI) suffix as personal injury and unsuffixed values as property damage; that mapping is an assumption from observed value naming, not a publisher data dictionary read in this phase. The frozen PI-or-PD population is implemented by retaining all filed tort claims with complete filing-time fields.",
+      "Claims with no qualifying positive settlement but with ambiguous settlement evidence are excluded as unknown rather than labeled negative.",
+      "Multiple FILED rows for a claim are collapsed by first source-order FILED record; conflicting agency, borough or claim-type values in duplicate FILED records are counted but not reconciled.",
+      "The source ledger can contain claims only as SETTLED; those are outside the FILED cohort.",
+      "Features are coarse and omit injury severity, demand, medical cost and litigation history; AGENCY is alleged responsibility, not adjudicated liability.",
+      "DISPOSITION AMOUNT is gross and not inflation-adjusted; the binary target ignores amount magnitude.",
+      "No persistence score column is available; persistence reference is null.",
+      "The annual current snapshot may omit later corrections, and Socrata access can rate-limit."
+    ],
+    "selection": {
+      "evidence": "Rows are selected by FILED DATE and filing-time fields only; all filed tort claim types are retained and classified by the publisher parenthesized PI suffix convention. SETTLED rows are used only after selection to construct labels. Eval and holdout labels are never used for rows, features, thresholds or splits.",
+      "kind": "prediction_time"
+    },
+    "training_label_timing": "unverified",
+    "use": "retrospective_research",
+    "vintage": {
+      "evidence": "One current Socrata CSV export; the supplied source limitation identifies a 2025-01-13 snapshot and FY2016 through FY2023 coverage. No historical as-of vintages or full-row availability ledger were supplied, so historical availability is not proven.",
+      "kind": "current_snapshot"
+    }
+  },
+  "event_key_column": "filed_date",
+  "expected_duplicate_ids": 0,
+  "external_threshold": {
+    "source": "Frozen task horizon: DISPOSITION DATE on or before FILED DATE plus three calendar years; cohort windows close by 2023-06-30. No threshold is learned from eval or holdout.",
+    "unit": "calendar years",
+    "value": 3
+  },
+  "features": [
+    "claim_type",
+    "borough",
+    "agency",
+    "occurrence_month",
+    "days_to_file",
+    "filed_month"
+  ],
+  "features_documented_at": "prediction_time",
+  "high_cardinality_columns": [
+    "claim_id",
+    "filed_date"
+  ],
+  "id_columns": [
+    "claim_id"
+  ],
+  "label_source_columns": [
+    "DISPOSITION DATE",
+    "DISPOSITION AMOUNT",
+    "CLAIM ACTION"
+  ],
+  "measurements": [
+    {
+      "column": "days_to_file",
+      "frame": "FILED DATE minus OCCURRENCE DATE, both recorded on the notice of claim",
+      "unit": "calendar days"
+    },
+    {
+      "column": "occurrence_month",
+      "frame": "calendar month containing OCCURRENCE DATE",
+      "unit": "calendar month"
+    },
+    {
+      "column": "filed_month",
+      "frame": "calendar month containing FILED DATE",
+      "unit": "calendar month"
+    },
+    {
+      "column": "paid_settlement_3y",
+      "frame": "one if any SETTLED row for the same claim has positive DISPOSITION AMOUNT and DISPOSITION DATE on or before FILED DATE plus three calendar years; zero only after complete settlement evidence",
+      "unit": "binary 0 or 1"
+    }
+  ],
+  "name": "nyc-tort-claim-settlement",
+  "positive_label": 1,
+  "post_hoc_columns": [
+    "DISPOSITION DATE",
+    "DISPOSITION AMOUNT"
+  ],
+  "selection": {
+    "evidence": "Rows are selected by FILED DATE and filing-time fields only; all filed tort claim types are retained and classified by the publisher parenthesized PI suffix convention. SETTLED rows are used only after selection to construct labels. Eval and holdout labels are never used for rows, features, thresholds or splits.",
+    "kind": "prediction_time"
+  },
+  "split_windows": {
+    "eval": {
+      "end": "2019-07-01T00:00:00.000",
+      "start": "2018-07-01T00:00:00.000"
+    },
+    "holdout": {
+      "end": null,
+      "start": "2019-07-01T00:00:00.000"
+    },
+    "train": {
+      "end": "2018-07-01T00:00:00.000",
+      "start": null
+    }
+  },
+  "splits": {
+    "train": "public/train.csv",
+    "eval": "public/eval.csv",
+    "holdout": "private/holdout.csv"
+  },
+  "target": "paid_settlement_3y",
+  "task": {
+    "features": [
+      {
+        "availability": "Present on FILED records and known at filing. Values are the publisher subject-matter taxonomy; a parenthesized (PI) suffix is treated as personal injury and unsuffixed values as property damage. The raw code is retained; missing values are excluded, not imputed. Historical availability at filing is assumed.",
+        "evidence_url": "https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "meaning": "Claim type code from the notice of claim. The raw publisher value is shipped; it is not a literal PI or PD flag. A parenthesized (PI) suffix denotes personal injury and unsuffixed values are treated as property damage.",
+        "name": "claim_type"
+      },
+      {
+        "availability": "Present on FILED records; non-missing required for cohort inclusion; current snapshot only, so historical filing-time availability is assumed.",
+        "evidence_url": "https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "meaning": "Borough where the claim arose, as recorded on the FILED record.",
+        "name": "borough"
+      },
+      {
+        "availability": "Present on FILED records; non-missing required for cohort inclusion; current snapshot only, so historical filing-time availability is assumed.",
+        "evidence_url": "https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "meaning": "City agency alleged responsible for the occurrence; not an adjudicated liability finding.",
+        "name": "agency"
+      },
+      {
+        "availability": "Derived from the occurrence date stated on the notice; missing occurrence dates are excluded. No outcome information is used.",
+        "evidence_url": "https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "meaning": "Calendar month YYYY-MM of OCCURRENCE DATE.",
+        "name": "occurrence_month"
+      },
+      {
+        "availability": "Derived from two filing-time dates; missing dates are excluded; computed before any settlement lookup.",
+        "evidence_url": "https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "meaning": "Calendar days from OCCURRENCE DATE to FILED DATE; negative values are retained if the source chronology reports them.",
+        "name": "days_to_file"
+      },
+      {
+        "availability": "Derived from the filing date at the decision instant; no missing values in the frozen cohort.",
+        "evidence_url": "https://data.cityofnewyork.us/City-Government/Claims-Report-Underlying-Settlements-and-Claims-Fi/ex6k-ym48/about_data",
+        "meaning": "Calendar month YYYY-MM of FILED DATE.",
+        "name": "filed_month"
+      }
+    ],
+    "outcome_horizon": "Three calendar years from FILED DATE. FY2017 through FY2020 claims close by 2023-06-30.",
+    "population": "Claims with a FILED record in the NYC Comptroller Claims Report, filed from 2016-07-01 through 2020-06-30 (FY2017 through FY2020), with non-missing filed date, occurrence date, borough, agency and claim type and a valid claim number; one row per claim after deterministic deduplication. The publisher CLAIM TYPE field is a subject-matter taxonomy rather than literal PI or PD codes: values with a parenthesized (PI) suffix are treated as personal-injury claims and unsuffixed values as property-damage claims, so under that convention every filed tort claim belongs to the frozen PI-or-PD population. Claims that appear only as SETTLED records are outside the cohort. A claim with no qualifying positive settlement but with ambiguous settlement evidence is excluded as unknown rather than labeled negative.",
+    "prediction_time": "The claim FILED DATE, the date the notice of claim is filed with the Comptroller; filed_date is both the time column and the decision instant, before any SETTLED record exists.",
+    "question": "Will a tort claim filed against New York City result in a paid settlement within three years of filing?",
+    "simple_references": "Majority-class rate; overall paid-settlement rate in the training cohort; raw claim-type, agency, borough, filed-month and occurrence-month base rates. Any label-derived rate is training-only and uses labels whose three-year windows closed before the scored row; no eval or holdout labels are used.",
+    "split_policy": "Fixed chronological boundaries on FILED DATE: train 2016-07-01 through 2018-06-30, eval 2018-07-01 through 2019-06-30, holdout 2019-07-01 through 2020-06-30. No claim is shared across splits. The fixed three-year outcome window is the only embargo; all cohort labels are observed by 2023-06-30. This is a current-vintage retrospective benchmark: training labels mature after later cohorts are filed, so it does not establish historical operational availability.",
+    "target": "Binary y is 1 if the claim has at least one SETTLED row with the same claim number, positive DISPOSITION AMOUNT, and DISPOSITION DATE on or before FILED DATE plus three calendar years; it is 0 only when settlement evidence is complete and no such row exists; ambiguous evidence is excluded.",
+    "usefulness": "Supports reserve setting and early triage for municipal tort claims at filing. The label is constructed by linking each filed notice to later settlement records under a fixed three-year window; all shipped model inputs are filing-time attributes."
+  },
+  "time_column": "filed_date",
+  "timing": {
+    "assumptions": [
+      "No actual period_end or published date was supplied for this claim ledger; observations are left empty rather than invented.",
+      "The source is an administrative claim record with no known reporting period or publication lag, so period and lag are null.",
+      "CLAIM TYPE values are subject-matter labels; the parenthesized PI suffix mapping to personal injury and unsuffixed values to property damage is an assumption from observed naming, not a data dictionary read here."
+    ],
+    "features": {
+      "period": null,
+      "published_days_after_period_end": null,
+      "source_kind": "administrative_record"
+    },
+    "observations": [],
+    "prediction_instant": {
+      "citation": "Frozen task: the decision instant is the claim FILED DATE.",
+      "days_after_period_end": null,
+      "kind": "event_time",
+      "period": null
+    },
+    "row_selection": {
+      "fields": [
+        "CLAIM ACTION",
+        "FILED DATE",
+        "CLAIM TYPE",
+        "BOROUGH",
+        "AGENCY",
+        "CLAIM #"
+      ],
+      "latest_period_used": "2020-06-30",
+      "rule": "Use FILED records only, with FILED DATE from 2016-07-01 through 2020-06-30, non-missing filing-time fields and a valid claim number; keep one row per claim. All filed tort claim types are retained and classified as PI or PD by the publisher parenthesized suffix convention. SETTLED records are used only for the later paid-settlement label. No outcome conditioning selects rows."
+    }
+  },
+  "vintage": {
+    "evidence": "One current Socrata CSV export; the supplied source limitation identifies a 2025-01-13 snapshot and FY2016 through FY2023 coverage. No historical as-of vintages or full-row availability ledger were supplied, so historical availability is not proven.",
+    "kind": "current_snapshot"
+  },
+  "unit_validation": {
+    "checks": 1,
+    "mismatches": 0,
+    "source": "source-checks.json: unit checks",
+    "evidence_sha256": "e354fdbd77e839a15726eeadb495ad9794e3f6a1ad89ccc13ba51d193a90e829"
+  },
+  "positive_events": {
+    "train": {
+      "positives": 11824,
+      "distinct_events": 671
+    },
+    "eval": {
+      "positives": 5447,
+      "distinct_events": 328
+    },
+    "holdout": {
+      "positives": 5162,
+      "distinct_events": 329
+    }
+  },
+  "adversarial_battery": {
+    "version": "1.0.0",
+    "ok": true,
+    "input_digest": "f166062fddab5e56ddd580300203c5f5fa646079315e95862249475f27e9dbf7",
+    "code": {
+      "artifact_scrub.py": "8c663253e691a7b8751f9c853b40a3752a833360caafb1ea8e8f534e64af4b68",
+      "leakage_battery.py": "adbf7ee0aca0012b78cc1f1e4aeb968a23717cae30f66a02e080215e75f830e3",
+      "recovery_recipes.py": "f64c542fcda232169c95ace17421b45275194b934938c0ea4c9b68e6f844ad0e"
+    },
+    "freeze_sha256": "536dd64f716427f8b889ab116d25d88ad6556deb050bde40e35c550feecc8bae",
+    "all_results_sha256": "2737271aad5ee0be6a52b6fa6fc1e4d7e1732ccad4cb2cdf973b33ead4c19cac",
+    "detail_files": {
+      "results-0000.jsonl": {
+        "sha256": "53f99bc243ad84ed0f7a54ed097c9fcae940bbb90df363df36766f51459297df",
+        "bytes": 84274
+      }
+    },
+    "exact": [],
+    "failures": [],
+    "flags": [],
+    "flag_count": 0,
+    "attempted": {
+      "statistical": 422,
+      "supervised": 144
+    },
+    "constant_or_uncovered": {
+      "statistical": 147,
+      "supervised": 89
+    },
+    "scope": {
+      "donors": [
+        "self",
+        "all"
+      ],
+      "exploratory_keys": 8,
+      "exploratory_operands": 8,
+      "max_columns": 128,
+      "scored_labels_read": false,
+      "tokens_per_column": 80,
+      "train_labels": "supervised controls only"
+    }
+  }
+}

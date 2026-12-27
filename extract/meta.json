@@ -1,0 +1,45 @@
+{
+  "name": "nyc-tort-claim-settlement",
+  "description": "Will a tort claim filed against New York City result in a paid settlement within three years of filing?",
+  "target": "paid_settlement_3y",
+  "positive_label": 1,
+  "id_columns": [
+    "claim_id"
+  ],
+  "columns": [
+    "claim_id",
+    "filed_date",
+    "claim_type",
+    "borough",
+    "agency",
+    "occurrence_month",
+    "days_to_file",
+    "filed_month",
+    "paid_settlement_3y"
+  ],
+  "rows": {
+    "train": 44944,
+    "eval": 21547,
+    "holdout": 19461
+  },
+  "positive_rate": {
+    "train": 0.26308294766820933,
+    "eval": 0.25279621292987425,
+    "holdout": 0.26524844560916705
+  },
+  "split": {
+    "eval": {
+      "end": "2019-07-01T00:00:00.000",
+      "start": "2018-07-01T00:00:00.000"
+    },
+    "holdout": {
+      "end": null,
+      "start": "2019-07-01T00:00:00.000"
+    },
+    "train": {
+      "end": "2018-07-01T00:00:00.000",
+      "start": null
+    }
+  },
+  "split_description": "Fixed chronological boundaries by FILED DATE: train 2016-07-01 to 2018-06-30 (FY2017-FY2018); eval 2018-07-01 to 2019-06-30 (FY2019); holdout 2019-07-01 to 2020-06-30 (FY2020). No claim is shared across splits. The fixed three-year outcome window is the only embargo; all cohort labels are observed by 2023-06-30. This is a current-vintage retrospective benchmark: training labels mature after later cohorts are filed, so it does not establish historical operational availability."
+}

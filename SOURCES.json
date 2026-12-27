@@ -1,0 +1,23 @@
+{
+  "publisher-terms.snapshot": {
+    "url": "https://data.cityofnewyork.us/resource/r67x-e97r.json?$where=inquiry_id=%2713156%27",
+    "bytes": 1628,
+    "sha256": "e05c8757a9893f23e08863ed2c284916774852962493471aefb4897ca5f272a0",
+    "retrieved_at_unix": 1798288522.2621396,
+    "transport_attempts": 1
+  },
+  "publisher-documentation.snapshot": {
+    "url": "https://data.cityofnewyork.us/api/views/ex6k-ym48/files/ef776d58-459a-4648-a37f-3f3ac86a42b5?download=true&filename=NYC_Comptroller_Underlying_Settlements_and_Claims_Filed_Data_Data_Dictionary.xlsx",
+    "bytes": 68328,
+    "sha256": "aa551f6e3305dc3cd14914cf37ffc1d73841533a4e5661d80da55856293d452e",
+    "retrieved_at_unix": 1798288523.341308,
+    "transport_attempts": 1
+  },
+  "nyc_claims_report_ex6k_ym48.csv": {
+    "url": "https://data.cityofnewyork.us/api/v3/views/ex6k-ym48/export.csv?accessType=DOWNLOAD",
+    "bytes": 31253875,
+    "sha256": "35d187a712e44e4a3ac7d61406dbfcf42317d8da277f0b0eeedc048a1beffe4d",
+    "retrieved_at_unix": 1798288530.5787842,
+    "transport_attempts": 1
+  }
+}
